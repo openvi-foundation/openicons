@@ -10,6 +10,20 @@ import IconDetail from './IconDetail.vue';
 
 const { icons, categories } = data;
 
+const NEWLY_ADDED = 'Newly added';
+
+// The last codepoint in PrimeIcons 7.0.0, which this set was forked from. Codepoints are
+// append-only, so everything above it was added by OpenIcons.
+const LAST_PRIMEICONS_CODE = 0xea39;
+
+const codepoint = (icon) => parseInt(icon.code, 16);
+const newlyAdded = icons.filter((icon) => codepoint(icon) > LAST_PRIMEICONS_CODE).sort((a, b) => codepoint(b) - codepoint(a));
+
+// A view over the set rather than a real category: these icons also stay in their own category.
+const views = [NEWLY_ADDED, ...categories];
+
+const iconsIn = (title) => (title === NEWLY_ADDED ? newlyAdded : icons.filter((icon) => icon.category === title));
+
 const slug = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
 const query = ref('');
@@ -18,7 +32,7 @@ const selectedName = ref('');
 const input = ref(null);
 
 const searching = computed(() => query.value.trim() !== '');
-const scoped = computed(() => (category.value ? icons.filter((icon) => icon.category === category.value) : icons));
+const scoped = computed(() => (category.value ? iconsIn(category.value) : icons));
 const results = computed(() => searchIcons(scoped.value, query.value));
 const selected = computed(() => icons.find((icon) => icon.name === selectedName.value));
 
@@ -32,9 +46,9 @@ const status = computed(() => {
 const sections = computed(() =>
     searching.value
         ? [{ title: null, items: results.value }]
-        : categories
+        : views
               .filter((title) => !category.value || title === category.value)
-              .map((title) => ({ title, items: icons.filter((icon) => icon.category === title) }))
+              .map((title) => ({ title, items: iconsIn(title) }))
 );
 
 function select(icon) {
@@ -71,7 +85,7 @@ onMounted(() => {
     const params = new URLSearchParams(location.search);
 
     query.value = params.get('q') ?? '';
-    category.value = categories.find((title) => slug(title) === params.get('category')) ?? '';
+    category.value = views.find((title) => slug(title) === params.get('category')) ?? '';
     selectedName.value = icons.some((icon) => icon.name === params.get('icon')) ? params.get('icon') : '';
 
     window.addEventListener('keydown', onKeydown, true);
@@ -119,7 +133,7 @@ watch([query, category, selectedName], () => {
             <nav class="categories" aria-label="Categories">
                 <button type="button" :aria-pressed="!category" @click="pickCategory('')">All icons</button>
                 <button
-                    v-for="title in categories"
+                    v-for="title in views"
                     :key="title"
                     type="button"
                     :aria-pressed="category === title"
