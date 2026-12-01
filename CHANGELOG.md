@@ -2,29 +2,37 @@
 
 For the PrimeIcons history up to 7.0.0, see [CHANGELOG_ARCHIVE.md](CHANGELOG_ARCHIVE.md).
 
-## Unreleased
+## 1.4.0
+
+Nine new arrow, navigation and editing icons, bringing the set to 351. Every existing codepoint, CSS
+class and component name is unchanged, so upgrading from 1.3.0 is a version bump with no migration.
 
 ### Added
 
 - `arrows-compare` icon (`U+EA57`), two offset arrows pointing towards each other for comparing or
   swapping two items. Available as `oi-arrows-compare`, `pi-arrows-compare` and `OiArrowsCompare`.
+  Thanks to @tokainz.
 - `arrows-repeat` icon (`U+EA58`), two angular arrows forming a loop for reposting and sharing.
-  Available as `oi-arrows-repeat`, `pi-arrows-repeat` and `OiArrowsRepeat`.
+  Available as `oi-arrows-repeat`, `pi-arrows-repeat` and `OiArrowsRepeat`. Thanks to @tokainz.
 - `arrows-split` icon (`U+EA59`), one line branching into two arrows. Available as
-  `oi-arrows-split`, `pi-arrows-split` and `OiArrowsSplit`.
+  `oi-arrows-split`, `pi-arrows-split` and `OiArrowsSplit`. Thanks to @tokainz.
 - `arrows-merge` icon (`U+EA5A`), two lines joining into one arrow. Available as
-  `oi-arrows-merge`, `pi-arrows-merge` and `OiArrowsMerge`.
+  `oi-arrows-merge`, `pi-arrows-merge` and `OiArrowsMerge`. Thanks to @tokainz.
 - `chevrons-up-down` icon (`U+EA5B`), chevrons pointing apart for expanding or opening a select.
-  Available as `oi-chevrons-up-down`, `pi-chevrons-up-down` and `OiChevronsUpDown`.
+  Available as `oi-chevrons-up-down`, `pi-chevrons-up-down` and `OiChevronsUpDown`. Thanks to
+  @tokainz.
 - `chevrons-down-up` icon (`U+EA5C`), chevrons pointing together for collapsing. Available as
-  `oi-chevrons-down-up`, `pi-chevrons-down-up` and `OiChevronsDownUp`.
+  `oi-chevrons-down-up`, `pi-chevrons-down-up` and `OiChevronsDownUp`. Thanks to @tokainz.
 - `arrow-u-turn-left` icon (`U+EA5D`), an arrow turning back to the left, a straight-lined
   alternative to `undo`. Available as `oi-arrow-u-turn-left`, `pi-arrow-u-turn-left` and
-  `OiArrowUTurnLeft`.
+  `OiArrowUTurnLeft`. Thanks to @tokainz.
 - `arrow-u-turn-right` icon (`U+EA5E`), an arrow turning back to the right, usable as redo.
-  Available as `oi-arrow-u-turn-right`, `pi-arrow-u-turn-right` and `OiArrowUTurnRight`.
+  Available as `oi-arrow-u-turn-right`, `pi-arrow-u-turn-right` and `OiArrowUTurnRight`. Thanks to
+  @tokainz.
 - `crop` icon (`U+EA5F`), two overlapping crop corners for cropping images. Available as
-  `oi-crop`, `pi-crop` and `OiCrop`.
+  `oi-crop`, `pi-crop` and `OiCrop`. Thanks to @tokainz.
+- "Newly added" section in the documentation site's icon catalog, listing every icon added since the
+  PrimeIcons fork, newest first.
 
 ## 1.3.0
 
